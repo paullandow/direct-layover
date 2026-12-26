@@ -11,7 +11,12 @@
 <style>
 /* Opened on phones and in the Downloader app's browser on Fire TV, so: no scripts, and the button is visible without scrolling. */
 *{box-sizing:border-box}
-body{margin:0;background:#f8f6f0;color:#000;font:400 18px/1.45 Geist,Arial,sans-serif}
+html{background:#f8f6f0}
+body{margin:0;overflow-x:hidden;color:#000;font:400 18px/1.45 Geist,Arial,sans-serif}
+.wordmark{display:block;width:118px;height:auto;margin:20px 0 0 20px;filter:drop-shadow(0 0 2px #f8f6f0) drop-shadow(0 0 2px #f8f6f0) drop-shadow(0 0 3px #f8f6f0)}
+.tree{display:block;height:auto;pointer-events:none;opacity:.7}
+.trunk{position:relative;overflow:hidden;flex:none;width:130px;height:210px;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+.trunk .tree{position:absolute;left:0;bottom:0;width:130px}
 main{max-width:620px;margin:0 auto;padding:24px 20px 36px}
 .top{text-align:center}
 .logo{display:block;width:200px;height:auto;margin:0 auto;border-radius:14px}
@@ -21,16 +26,46 @@ h1{margin:16px 0 0;font-weight:600;font-size:38px;line-height:1.05;letter-spacin
 .download:hover,.download:focus{background:#fff;color:#000;outline:none}
 .note{margin:8px 0 0;font-size:15px;color:#5c5a54}
 ol{margin:26px 0 0;padding:0;list-style:none}
-li{position:relative;padding:16px 0 16px 50px;border-top:1px dashed #000}
-li:last-child{border-bottom:1px dashed #000}
+li{position:relative;padding:16px 0 16px 50px}
+li::before,li:last-child::after{content:"";position:absolute;left:0;top:0;width:100%;border-top:1px dashed #000}
+li:last-child::after{top:auto;bottom:0}
 .n{position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font-weight:600;font-size:17px;line-height:32px;text-align:center}
 b{font-weight:600}
 .address{white-space:nowrap}
 .hint{display:block;margin-top:6px;font-size:15px;color:#5c5a54}
-footer{margin-top:22px;font-size:13px;color:#5c5a54;text-align:center}
+.legal{margin:22px 0 0;font-size:13px;color:#5c5a54;text-align:center}
+footer{display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px 20px 0;font-weight:500;font-size:16px;line-height:.94;letter-spacing:-.04em}
+footer span{display:block;margin-left:.4em}
+footer .city{margin-top:.12em;margin-left:.5em;font-size:15px}
+@media(min-width:900px){
+.wordmark{position:absolute;top:0;left:0;width:170px;margin:28px 0 0 32px}
+.trunk{position:fixed;z-index:-1;left:0;bottom:0;width:50vw;height:100vh;-webkit-mask-image:none;mask-image:none}
+.trunk .tree{width:calc(50vw - 293px);max-width:34.6vh}
+footer{justify-content:flex-end;padding-right:32px}
+main{padding-bottom:20px}
+}
+/* Entrance: the home page's fades, slides and dashed line, a little quicker so the button is ready sooner. */
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes tree{from{opacity:0}to{opacity:.7}}
+@keyframes slide{from{transform:translateX(105vw)}to{transform:none}}
+@keyframes trail{from{transform:translateX(-105vw)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.wordmark,.logo,.est{animation:arrive 950ms ease-out 100ms both}
+.tree{animation:tree 1200ms ease 650ms both}
+h1{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 300ms both}
+.sub{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 400ms both}
+.download{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 500ms both}
+.note{animation:arrive 650ms ease-out 1200ms both}
+li::before,li:last-child::after{animation:trail 620ms cubic-bezier(.2,.68,.25,1) 720ms both}
+li>*,.legal{animation:arrive 650ms ease-out 1000ms both}
+li:nth-child(2)>*{animation-delay:1120ms}
+li:nth-child(3)>*{animation-delay:1240ms}
+li:nth-child(4)>*,.legal{animation-delay:1360ms}
+}
 </style>
 </head>
 <body>
+<img class="wordmark" src="/assets/direct-layover.svg" width="6480" height="3546" alt="direct layover.">
 <main>
 <div class="top">
 <img class="logo" src="/tv/lemapac-tv.jpg" width="880" height="495" alt="Lemapac TV">
@@ -40,12 +75,13 @@ footer{margin-top:22px;font-size:13px;color:#5c5a54;text-align:center}
 <p class="note">Press this on your Fire TV, not on your phone.</p>
 </div>
 <ol>
-<li><span class="n">1</span>On your Fire TV, search for <b>Downloader</b> and install it.</li>
-<li><span class="n">2</span>Go to <b>Settings</b>, <b>My Fire TV</b>, <b>Developer Options</b>, <b>Install Unknown Apps</b>, and turn on <b>Downloader</b>.<span class="hint">No Developer Options? In My Fire TV, open About and press the center button on your Fire TV's name 7 times. Then go back.</span></li>
-<li><span class="n">3</span>Open Downloader, type <b class="address">directlayover.com/tv</b>, and press <b>Go</b>. Then press <b>Download Lemapac TV</b>.</li>
-<li><span class="n">4</span>Press <b>Install</b>, open Lemapac TV, and press <b>Request Access</b>. You're in as soon as Paul approves.</li>
+<li><span class="n">1</span><div>On your Fire TV, search for <b>Downloader</b> and install it.</div></li>
+<li><span class="n">2</span><div>Go to <b>Settings</b>, <b>My Fire TV</b>, <b>Developer Options</b>, <b>Install Unknown Apps</b>, and turn on <b>Downloader</b>.<span class="hint">No Developer Options? In My Fire TV, open About and press the center button on your Fire TV's name 7 times. Then go back.</span></div></li>
+<li><span class="n">3</span><div>Open Downloader, type <b class="address">directlayover.com/tv</b>, and press <b>Go</b>. Then press <b>Download Lemapac TV</b>.</div></li>
+<li><span class="n">4</span><div>Press <b>Install</b>, open Lemapac TV, and press <b>Request Access</b>. You're in as soon as Paul approves.</div></li>
 </ol>
-<footer>Lemapac TV is based on Jellyfin for Android TV and is licensed under the GNU GPL version 2. Its source code is available on request.</footer>
+<p class="legal">Lemapac TV is based on Jellyfin for Android TV and is licensed under the GNU GPL version 2. Its source code is available on request.</p>
 </main>
+<footer><div class="trunk"><img class="tree" src="/assets/childhood-tree.png" alt=""></div><div class="est">est.<span>2026</span><span class="city">in en why sea</span></div></footer>
 </body>
 </html>
