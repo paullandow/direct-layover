@@ -27,7 +27,7 @@ h1{margin:16px 0 0;font-weight:600;font-size:38px;line-height:1.05;letter-spacin
 .note{margin:8px 0 0;font-size:15px;color:#5c5a54}
 ol{margin:26px 0 0;padding:0;list-style:none}
 li{position:relative;padding:16px 0 16px 50px}
-li::before,li:last-child::after{content:"";position:absolute;left:0;top:0;width:100%;border-top:1px dashed #000}
+li::before,li:last-child::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:repeating-linear-gradient(90deg,#000 0,#000 6px,transparent 6px,transparent 12px)}
 li:last-child::after{top:auto;bottom:0}
 .n{position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font-weight:600;font-size:17px;line-height:32px;text-align:center}
 b{font-weight:600}
@@ -44,24 +44,25 @@ footer .city{margin-top:.12em;margin-left:.5em;font-size:15px}
 footer{justify-content:flex-end;padding-right:32px}
 main{padding-bottom:20px}
 }
-/* Entrance: the home page's fades, slides and dashed line, a little quicker so the button is ready sooner. */
+/* Entrance: speeds, delays and easing copied from the home page (index.html: .logo, .home-tree, dl-directory, moving-trail).
+   Copy comes in from the right, dashed lines from the left. */
 @keyframes arrive{from{opacity:0}to{opacity:1}}
 @keyframes tree{from{opacity:0}to{opacity:.7}}
-@keyframes slide{from{transform:translateX(105vw)}to{transform:none}}
+@keyframes slide{from{opacity:.08;transform:translateX(105vw)}to{opacity:1;transform:none}}
 @keyframes trail{from{transform:translateX(-105vw)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
 .wordmark,.logo,.est{animation:arrive 950ms ease-out 100ms both}
 .tree{animation:tree 1200ms ease 650ms both}
-h1{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 300ms both}
-.sub{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 400ms both}
-.download{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 500ms both}
-.note{animation:arrive 650ms ease-out 1200ms both}
-li::before,li:last-child::after{animation:trail 620ms cubic-bezier(.2,.68,.25,1) 720ms both}
-li>*{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 720ms both}
-.legal{animation:arrive 650ms ease-out 1360ms both}
-li:nth-child(2)>*{animation-delay:800ms}
-li:nth-child(3)>*{animation-delay:880ms}
-li:nth-child(4)>*{animation-delay:960ms}
+h1,.sub,.download,.note,li>*{animation:slide 2200ms cubic-bezier(.24,.66,.31,1) 1450ms both}
+.sub{animation-duration:2350ms;animation-delay:1500ms}
+.download{animation-duration:2050ms;animation-delay:1550ms}
+.note{animation-duration:2300ms;animation-delay:1650ms}
+li:nth-child(1)>*{animation-delay:1600ms}
+li:nth-child(2)>*{animation-duration:2400ms;animation-delay:1700ms}
+li:nth-child(3)>*{animation-duration:2150ms;animation-delay:1750ms}
+li:nth-child(4)>*{animation-duration:2350ms;animation-delay:1800ms}
+li::before,li:last-child::after{animation:trail 2200ms cubic-bezier(.24,.66,.31,1) 1950ms both}
+.legal{animation:arrive 950ms ease-out 3200ms both}
 }
 </style>
 </head>
