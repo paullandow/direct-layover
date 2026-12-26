@@ -48,7 +48,7 @@ main{padding-bottom:20px}
 @keyframes arrive{from{opacity:0}to{opacity:1}}
 @keyframes tree{from{opacity:0}to{opacity:.7}}
 @keyframes slide{from{transform:translateX(105vw)}to{transform:none}}
-@keyframes trail{from{transform:translateX(105vw)}to{transform:none}}
+@keyframes trail{from{transform:translateX(-105vw)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){
 .wordmark,.logo,.est{animation:arrive 950ms ease-out 100ms both}
 .tree{animation:tree 1200ms ease 650ms both}
@@ -57,10 +57,11 @@ h1{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 300ms both}
 .download{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 500ms both}
 .note{animation:arrive 650ms ease-out 1200ms both}
 li::before,li:last-child::after{animation:trail 620ms cubic-bezier(.2,.68,.25,1) 720ms both}
-li>*,.legal{animation:arrive 650ms ease-out 1000ms both}
-li:nth-child(2)>*{animation-delay:1120ms}
-li:nth-child(3)>*{animation-delay:1240ms}
-li:nth-child(4)>*,.legal{animation-delay:1360ms}
+li>*{animation:slide 900ms cubic-bezier(.22,.72,.25,1) 720ms both}
+.legal{animation:arrive 650ms ease-out 1360ms both}
+li:nth-child(2)>*{animation-delay:800ms}
+li:nth-child(3)>*{animation-delay:880ms}
+li:nth-child(4)>*{animation-delay:960ms}
 }
 </style>
 </head>
