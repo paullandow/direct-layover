@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Get Lemapac TV</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=dl1">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=dl1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+/* Opened on phones and in the Downloader app's browser on Fire TV, so: no scripts, and the button is visible without scrolling. */
+*{box-sizing:border-box}
+html{background:#f8f6f0}
+body{margin:0;overflow-x:hidden;color:#000;font:400 18px/1.45 Geist,Arial,sans-serif}
+.wordmark{display:block;width:118px;height:auto;margin:20px 0 0 20px;filter:drop-shadow(0 0 2px #f8f6f0) drop-shadow(0 0 2px #f8f6f0) drop-shadow(0 0 3px #f8f6f0)}
+.tree{display:block;height:auto;pointer-events:none;opacity:.7}
+.trunk{position:relative;overflow:hidden;flex:none;width:130px;height:210px;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+.trunk .tree{position:absolute;left:0;bottom:0;width:130px}
+main{max-width:620px;margin:0 auto;padding:24px 20px 36px}
+.top{text-align:center}
+.logo{display:block;width:200px;height:auto;margin:0 auto;border-radius:14px}
+h1{margin:16px 0 0;font-weight:600;font-size:38px;line-height:1.05;letter-spacing:-.06em}
+.sub{margin:6px 0 18px;color:#5c5a54}
+.download{display:block;padding:20px 16px;border:3px solid #000;border-radius:14px;background:#000;color:#fff;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.03em;text-decoration:none}
+.download:hover,.download:focus{background:#fff;color:#000;outline:none}
+.note{margin:8px 0 0;font-size:15px;color:#5c5a54}
+ol{margin:26px 0 0;padding:0;list-style:none}
+li{position:relative;padding:16px 0 16px 50px}
+li::before,li:last-child::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:repeating-linear-gradient(90deg,#000 0,#000 6px,transparent 6px,transparent 12px)}
+li:last-child::after{top:auto;bottom:0}
+.n{position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font-weight:600;font-size:17px;line-height:32px;text-align:center}
+b{font-weight:600}
+.address{white-space:nowrap}
+.hint{display:block;margin-top:6px;font-size:15px;color:#5c5a54}
+.legal{margin:22px 0 0;font-size:13px;color:#5c5a54;text-align:center}
+footer{display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px 20px 0;font-weight:500;font-size:16px;line-height:.94;letter-spacing:-.04em}
+footer span{display:block;margin-left:.4em}
+footer .city{margin-top:.12em;margin-left:.5em;font-size:15px}
+@media(min-width:900px){
+.wordmark{position:absolute;top:0;left:0;width:170px;margin:28px 0 0 32px}
+.trunk{position:fixed;z-index:-1;left:0;bottom:0;width:50vw;height:100vh;-webkit-mask-image:none;mask-image:none}
+.trunk .tree{width:calc(50vw - 293px);max-width:34.6vh}
+footer{justify-content:flex-end;padding-right:32px}
+main{padding-bottom:20px}
+}
+/* Entrance: speeds, delays and easing copied from the home page (index.html: .logo, .home-tree, dl-directory, moving-trail).
+   Copy comes in from the right, dashed lines from the left. */
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes tree{from{opacity:0}to{opacity:.7}}
+@keyframes slide{from{opacity:.08;transform:translateX(105vw)}to{opacity:1;transform:none}}
+@keyframes trail{from{transform:translateX(-105vw)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.wordmark,.logo,.est{animation:arrive 950ms ease-out 100ms both}
+.tree{animation:tree 1200ms ease 650ms both}
+h1,.sub,.download,.note,li>*{animation:slide 2200ms cubic-bezier(.24,.66,.31,1) 1450ms both}
+.sub{animation-duration:2350ms;animation-delay:1500ms}
+.download{animation-duration:2050ms;animation-delay:1550ms}
+.note{animation-duration:2300ms;animation-delay:1650ms}
+li:nth-child(1)>*{animation-delay:1600ms}
+li:nth-child(2)>*{animation-duration:2400ms;animation-delay:1700ms}
+li:nth-child(3)>*{animation-duration:2150ms;animation-delay:1750ms}
+li:nth-child(4)>*{animation-duration:2350ms;animation-delay:1800ms}
+li::before,li:last-child::after{animation:trail 2200ms cubic-bezier(.24,.66,.31,1) 1950ms both}
+.legal{animation:arrive 950ms ease-out 3200ms both}
+}
+</style>
+</head>
+<body>
+<img class="wordmark" src="/assets/direct-layover.svg" width="6480" height="3546" alt="direct layover.">
+<main>
+<div class="top">
+<img class="logo" src="/tv/lemapac-tv.jpg" width="880" height="495" alt="Lemapac TV">
+<h1>Get Lemapac TV</h1>
+<p class="sub">For Fire TV. About 5 minutes.</p>
+<a class="download" href="https://github.com/paullandow/direct-layover/releases/latest/download/lemapac-tv.apk">Download Lemapac TV</a>
+<p class="note">Press this on your Fire TV, not on your phone.</p>
+</div>
+<ol>
+<li><span class="n">1</span><div>On your Fire TV, search for <b>Downloader</b> and install it.</div></li>
+<li><span class="n">2</span><div>Go to <b>Settings</b>, <b>My Fire TV</b>, <b>Developer Options</b>, <b>Install Unknown Apps</b>, and turn on <b>Downloader</b>.<span class="hint">No Developer Options? In My Fire TV, open About and press the center button on your Fire TV's name 7 times. Then go back.</span></div></li>
+<li><span class="n">3</span><div>Open Downloader, type <b class="address">directlayover.com/tv</b>, and press <b>Go</b>. Then press <b>Download Lemapac TV</b>.</div></li>
+<li><span class="n">4</span><div>Press <b>Install</b>, open Lemapac TV, and press <b>Request Access</b>. You're in as soon as Paul approves.</div></li>
+</ol>
+<p class="legal">Lemapac TV is based on Jellyfin for Android TV and is licensed under the GNU GPL version 2. Its source code is available on request.</p>
+</main>
+<footer><div class="trunk"><img class="tree" src="/assets/childhood-tree.png" alt=""></div><div class="est">est.<span>2026</span><span class="city">in en why sea</span></div></footer>
+</body>
+</html>
